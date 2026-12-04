@@ -1,0 +1,40 @@
+:root {
+  /* Core Brand & Surface Tokens */
+  --color-canvas: #f4f1ea;
+  --color-surface: #ffffff;
+  --color-surface-muted: #eae5dc;
+
+  /* Ink & Contrast Hierarchy */
+  --color-ink: #121518;
+  --color-ink-secondary: #484e56;
+  --color-ink-muted: #6f7680;
+
+  /* Architectural Obsidian Contrast Band */
+  --color-obsidian: #0c0f12;
+  --color-obsidian-elevated: #161b21;
+
+  /* Precision Engineering Accents */
+  --color-accent: #121518;
+  --color-accent-hover: #0c0f12;
+  --color-brass: #b5945b;
+
+  /* Editorial Plum & Royal Purple Tokens (About Documentary Palette) */
+  --color-plum: #2b1338;
+  --color-plum-deep: #1e0c28;
+  --color-royal: #633382;
+
+  /* Technical Hairline Grids */
+  --color-grid-line: rgba(18, 21, 24, 0.08);
+  --color-grid-line-dark: rgba(244, 241, 234, 0.1);
+
+  /* Typography Scale & Rhythm */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Elevation & Radii */
+  --radius-sharp: 2px;
+  --radius-card: 6px;
+  --radius-pill: 9999px;
+  --shadow-architectural: 0 24px 60px -18px rgba(12, 15, 18, 0.14);
+}
