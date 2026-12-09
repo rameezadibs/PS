@@ -10,7 +10,7 @@ export function SectionReveal({
   children,
   className = '',
   delay = 0,
-  yOffset = 28,
+  yOffset = 16,
 }) {
   const prefersReduced = useReducedMotion();
 
@@ -22,8 +22,8 @@ export function SectionReveal({
     <motion.div
       initial={{ opacity: 0, y: yOffset }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.18 }}
-      transition={{ duration: 0.72, delay, ease: PRECISION_EASE }}
+      viewport={{ once: true, amount: 0.05 }}
+      transition={{ duration: 0.52, delay, ease: PRECISION_EASE }}
       className={className}
     >
       {children}

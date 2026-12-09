@@ -1,5 +1,14 @@
 import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+
+const DISCIPLINE_SERVICE_ROUTE = {
+  hvac: '/services/ac-installation-maintenance',
+  electrical: '/services/electrical-services',
+  fitout: '/services/full-home-renovation',
+  plumbing: '/services/plumbing-services',
+  bms: '/services/villa-renovation',
+};
 import { ArrowUpRight, Check } from 'lucide-react';
 import { DISCIPLINES_DATA } from '../../data/homeData';
 import { Picture } from '../Picture';
@@ -9,15 +18,13 @@ import { cn } from '../../utils/cn';
 export function DisciplinesSection() {
   const [activeId, setActiveId] = useState(DISCIPLINES_DATA.items[0].id);
   const prefersReduced = useReducedMotion();
+  const navigate = useNavigate();
 
   const activeService =
     DISCIPLINES_DATA.items.find((d) => d.id === activeId) || DISCIPLINES_DATA.items[0];
 
   const handleRequestQuote = () => {
-    const ctaEl = document.getElementById('cta') || document.getElementById('site-footer');
-    if (ctaEl) {
-      ctaEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    navigate('/contact');
   };
 
   return (
@@ -36,14 +43,13 @@ export function DisciplinesSection() {
             />
           </SectionReveal>
 
-          <button
-            type="button"
-            onClick={handleRequestQuote}
+          <Link
+            to="/services"
             className="inline-flex w-fit items-center gap-2 border border-ink/20 bg-surface px-5 py-3 text-xs font-semibold uppercase tracking-wider text-ink transition-colors hover:border-obsidian hover:bg-obsidian hover:text-canvas"
           >
-            <span>Request Service Quote</span>
+            <span>Explore All 18 Services</span>
             <ArrowUpRight className="h-4 w-4 text-accent" aria-hidden="true" />
-          </button>
+          </Link>
         </div>
 
         {/* Expanding 5-Pillar Architectural Showcase (Desktop) & Stacked Cards (Mobile) */}
@@ -194,14 +200,23 @@ export function DisciplinesSection() {
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={handleRequestQuote}
-                className="inline-flex w-fit items-center gap-2 bg-obsidian px-5 py-3 text-xs font-semibold uppercase tracking-wider text-canvas transition-colors hover:bg-accent"
-              >
-                <span>Get a Quote for {activeService.name.split('(')[0].trim()}</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </button>
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={handleRequestQuote}
+                  className="inline-flex w-fit items-center gap-2 bg-obsidian px-5 py-3 text-xs font-semibold uppercase tracking-wider text-canvas transition-colors hover:bg-accent"
+                >
+                  <span>Get a Quote for {activeService.name.split('(')[0].trim()}</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+
+                <Link
+                  to={DISCIPLINE_SERVICE_ROUTE[activeService.id] || '/services'}
+                  className="font-mono text-xs uppercase tracking-wider text-ink-secondary hover:text-accent"
+                >
+                  View Details →
+                </Link>
+              </div>
             </div>
           </motion.div>
         </AnimatePresence>

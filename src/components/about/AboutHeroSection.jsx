@@ -53,16 +53,13 @@ export function AboutHeroSection() {
 
         {/* Three-Panel Architectural Composition with Thin Ivory Divisions */}
         <div className="relative">
-          <div className="grid h-[220px] grid-cols-3 gap-1.5 bg-canvas sm:h-[320px] sm:gap-2 lg:flex lg:h-[540px] lg:flex-row lg:gap-2.5">
+          <div className="grid grid-cols-1 gap-2 bg-canvas sm:grid-cols-3 lg:gap-2.5">
             {ABOUT_HERO_DATA.panels.map((panel, idx) => {
               const yMotion = idx === 1 ? parallaxSlow : parallaxFast;
               return (
                 <figure
                   key={panel.id}
-                  className={cn(
-                    'relative h-full w-full overflow-hidden bg-obsidian',
-                    panel.widthClass
-                  )}
+                  className="relative aspect-[4/3] w-full overflow-hidden bg-obsidian"
                 >
                   <motion.div
                     initial={prefersReduced ? false : { clipPath: 'inset(100% 0% 0% 0%)' }}
@@ -76,14 +73,15 @@ export function AboutHeroSection() {
                   >
                     <motion.div
                       style={prefersReduced ? undefined : { y: yMotion }}
-                      className="h-[112%] w-full -mt-[4%]"
+                      className="h-full w-full"
                     >
                       <Picture
                         srcBase={panel.imageBase}
                         alt={panel.alt}
                         priority
-                        sizes="(min-width: 1024px) 36vw, 33vw"
+                        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 33vw, 100vw"
                         className="h-full w-full"
+                        imgClassName="h-full w-full object-contain"
                       />
                     </motion.div>
                   </motion.div>

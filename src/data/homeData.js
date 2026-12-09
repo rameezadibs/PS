@@ -1,11 +1,11 @@
 export const HERO_DATA = {
-  eyebrow: 'PS TECHNICAL SERVICES · DUBAI, UAE',
-  headlineLine1: 'Inside Every',
-  headlineLine2: 'Great Space.',
+  eyebrow: 'PS TECHNICAL SERVICES · DUBAI & UAE',
+  headlineLine1: 'Technical & Renovation',
+  headlineLine2: 'Experts in Dubai.',
   subheadline:
-    'Air conditioning, electrical, plumbing, and custom interior fit-outs—handled together by one reliable team.',
-  primaryCta: { label: 'Book a Free Site Visit', href: '#cta' },
-  secondaryCta: { label: 'View Services', href: '#disciplines' },
+    'HVAC, electrical, plumbing, waterproofing, and complete interior fit-outs delivered by one reliable UAE team.',
+  primaryCta: { label: 'Book a Free Site Visit', href: '/contact' },
+  secondaryCta: { label: 'Explore Services', href: '/services' },
   highlights: [
     '12+ Years in Dubai',
     '99% On-Time Handover',

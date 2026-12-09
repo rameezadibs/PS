@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { HERO_DATA } from '../../data/homeData';
@@ -9,9 +10,14 @@ import { cn } from '../../utils/cn';
 export function HeroSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const prefersReduced = useReducedMotion();
+  const navigate = useNavigate();
   const activeItem = HERO_DATA.showcase[activeIndex];
 
   const handleScrollTo = (href) => {
+    if (href.startsWith('/')) {
+      navigate(href);
+      return;
+    }
     const el = document.querySelector(href);
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
@@ -44,39 +50,6 @@ export function HeroSection() {
               {HERO_DATA.subheadline}
             </p>
 
-            {/* Clean Interactive Focus Selector */}
-            <div className="mt-8">
-              <p className="font-mono text-[10px] uppercase tracking-telemetry text-ink-muted">
-                Explore What We Do
-              </p>
-              <div
-                role="tablist"
-                aria-label="Service focus preview"
-                className="mt-3 flex flex-wrap gap-2"
-              >
-                {HERO_DATA.showcase.map((item, idx) => {
-                  const isSelected = idx === activeIndex;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={isSelected}
-                      onClick={() => setActiveIndex(idx)}
-                      className={cn(
-                        'rounded-full px-4 py-2 text-xs font-semibold transition-all duration-200 sm:text-sm',
-                        isSelected
-                          ? 'bg-obsidian text-canvas shadow-sm'
-                          : 'border border-ink/15 bg-surface text-ink-secondary hover:border-ink/40 hover:text-ink'
-                      )}
-                    >
-                      {item.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
             {/* Primary & Secondary Actions */}
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a
@@ -100,10 +73,13 @@ export function HeroSection() {
                   e.preventDefault();
                   handleScrollTo(HERO_DATA.secondaryCta.href);
                 }}
-                className="inline-flex items-center gap-2 px-3 py-3.5 text-sm font-semibold text-ink transition-colors hover:text-accent"
+                className="group inline-flex items-center gap-2.5 bg-accent px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
               >
                 <span>{HERO_DATA.secondaryCta.label}</span>
-                <ArrowDownRight className="h-4 w-4 text-accent" aria-hidden="true" />
+                <ArrowDownRight
+                  className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+                  aria-hidden="true"
+                />
               </a>
             </div>
 

@@ -1,33 +1,96 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
 import { PRIMARY_NAV } from '../data/navigation';
+import { SERVICE_CATEGORIES, SERVICES_LIST } from '../data/services';
 import { SITE_CONFIG } from '../data/siteConfig';
 import { useScrollProgress } from '../hooks/useScrollProgress';
 import { useActiveSection } from '../hooks/useActiveSection';
 import { cn } from '../utils/cn';
 import { PRECISION_EASE } from './MotionPrimitives';
+import { ServicesMegaMenu } from './ServicesMegaMenu';
 
-const HOME_SECTION_IDS = ['disciplines', 'process', 'cta'];
+const HOME_SECTION_IDS = [];
+const MOBILE_SERVICE_GROUPS = SERVICE_CATEGORIES.filter((cat) => cat.id !== 'all').map(
+  (category) => ({
+    ...category,
+    items: SERVICES_LIST.filter((s) => s.category === category.id),
+  })
+);
 
 export function Navbar({ onOpenBrief }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileServicesExpanded, setMobileServicesExpanded] = useState(false);
+  const [mobileActiveCat, setMobileActiveCat] = useState(null);
+  const [megaMenuOpen, setMegaMenuOpen] = useState(false);
+  const headerRef = useRef(null);
+  const closeTimeoutRef = useRef(null);
   const { progress, isScrolled } = useScrollProgress(24);
   const activeSection = useActiveSection(HOME_SECTION_IDS);
   const location = useLocation();
   const navigate = useNavigate();
 
-  const isAboutRoute = location.pathname === '/about';
+  const isHomeRoute = location.pathname === '/';
+
+  const clearCloseTimer = () => {
+    if (closeTimeoutRef.current) {
+      clearTimeout(closeTimeoutRef.current);
+      closeTimeoutRef.current = null;
+    }
+  };
+
+  const openMegaMenu = () => {
+    clearCloseTimer();
+    setMegaMenuOpen(true);
+  };
+
+  const scheduleCloseMegaMenu = () => {
+    clearCloseTimer();
+    closeTimeoutRef.current = setTimeout(() => {
+      setMegaMenuOpen(false);
+    }, 150);
+  };
+
+  useEffect(() => {
+    setMegaMenuOpen(false);
+    setMobileOpen(false);
+  }, [location.pathname, location.hash]);
+
+  useEffect(() => {
+    if (!megaMenuOpen) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setMegaMenuOpen(false);
+      }
+    };
+
+    const handlePointerDown = (event) => {
+      if (headerRef.current && !headerRef.current.contains(event.target)) {
+        setMegaMenuOpen(false);
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('mousedown', handlePointerDown);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('mousedown', handlePointerDown);
+    };
+  }, [megaMenuOpen]);
+
+  useEffect(() => () => clearCloseTimer(), []);
 
   const handleNavClick = (item) => {
     setMobileOpen(false);
+    setMegaMenuOpen(false);
     if (item.isRoute) {
       navigate(item.href);
       return;
     }
 
-    if (location.pathname === '/' && item.hash) {
+    if (isHomeRoute && item.hash) {
       const target = document.querySelector(item.hash);
       if (target) {
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -39,9 +102,10 @@ export function Navbar({ onOpenBrief }) {
 
   return (
     <header
+      ref={headerRef}
       className={cn(
         'fixed inset-x-0 top-0 z-50 transition-all duration-300',
-        isScrolled
+        isScrolled || megaMenuOpen
           ? 'border-b border-grid-line bg-surface'
           : 'border-b border-transparent bg-canvas/70 backdrop-blur-sm'
       )}
@@ -72,9 +136,62 @@ export function Navbar({ onOpenBrief }) {
         {/* Desktop Precision Navigation */}
         <nav aria-label="Primary Navigation" className="hidden items-center gap-1 lg:flex">
           {PRIMARY_NAV.map((item) => {
-            const isActive = item.isRoute
-              ? isAboutRoute
-              : !isAboutRoute && activeSection === item.id;
+            const isServicesItem = item.id === 'services';
+            const isActive = isServicesItem
+              ? location.pathname === '/services' || location.pathname.startsWith('/services/')
+              : item.isRoute
+                ? location.pathname === item.href
+                : isHomeRoute && activeSection === item.id;
+
+            if (isServicesItem) {
+              return (
+                <div
+                  key={item.id}
+                  className="relative flex items-center"
+                  onMouseEnter={openMegaMenu}
+                  onMouseLeave={scheduleCloseMegaMenu}
+                  onFocus={openMegaMenu}
+                  onBlur={(e) => {
+                    if (
+                      headerRef.current &&
+                      !headerRef.current.contains(e.relatedTarget)
+                    ) {
+                      scheduleCloseMegaMenu();
+                    }
+                  }}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setMegaMenuOpen((prev) => !prev)}
+                    aria-expanded={megaMenuOpen}
+                    aria-controls="services-mega-menu"
+                    className={cn(
+                      'group relative flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-contact-royal',
+                      isActive || megaMenuOpen ? 'text-ink' : 'text-ink-secondary hover:text-ink'
+                    )}
+                  >
+                    <span className="font-mono text-[10px] text-accent opacity-80">
+                      {item.index}
+                    </span>
+                    <span>{item.label}</span>
+                    <ChevronDown
+                      className={cn(
+                        'h-3.5 w-3.5 transition-transform duration-200',
+                        megaMenuOpen ? 'rotate-180 text-contact-royal' : 'text-ink-secondary group-hover:text-contact-royal'
+                      )}
+                      aria-hidden="true"
+                    />
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-active-dot"
+                        transition={{ duration: 0.3, ease: PRECISION_EASE }}
+                        className="absolute inset-x-3.5 -bottom-0.5 h-[2px] bg-accent"
+                      />
+                    )}
+                  </button>
+                </div>
+              );
+            }
 
             return (
               <a
@@ -84,7 +201,7 @@ export function Navbar({ onOpenBrief }) {
                   e.preventDefault();
                   handleNavClick(item);
                 }}
-                aria-current={item.isRoute && isAboutRoute ? 'page' : undefined}
+                aria-current={item.isRoute && location.pathname === item.href ? 'page' : undefined}
                 className={cn(
                   'group relative flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium transition-colors',
                   isActive ? 'text-ink' : 'text-ink-secondary hover:text-ink'
@@ -142,24 +259,113 @@ export function Navbar({ onOpenBrief }) {
             transition={{ duration: 0.28, ease: PRECISION_EASE }}
             className="overflow-hidden border-t border-grid-line bg-canvas lg:hidden"
           >
-            <div className="mx-auto flex max-w-7xl flex-col divide-y divide-grid-line px-4 py-4 sm:px-6">
-              {PRIMARY_NAV.map((item) => (
-                <a
-                  key={item.id}
-                  href={item.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNavClick(item);
-                  }}
-                  className="flex items-center justify-between py-3.5 text-base font-medium text-ink"
-                >
-                  <span className="flex items-center gap-3">
-                    <span className="font-mono text-xs text-accent">{item.index}</span>
-                    <span>{item.label}</span>
-                  </span>
-                  <ArrowUpRight className="h-4 w-4 text-ink-secondary" aria-hidden="true" />
-                </a>
-              ))}
+            <div className="mx-auto flex max-h-[calc(100vh-5rem)] max-w-7xl flex-col divide-y divide-grid-line overflow-y-auto px-4 py-4 sm:px-6">
+              {PRIMARY_NAV.map((item) => {
+                if (item.id === 'services') {
+                  return (
+                    <div key={item.id} className="py-1">
+                      <button
+                        type="button"
+                        onClick={() => setMobileServicesExpanded((prev) => !prev)}
+                        aria-expanded={mobileServicesExpanded}
+                        className="flex w-full items-center justify-between py-2.5 text-left"
+                      >
+                        <span className="flex items-center gap-3 text-base font-medium text-ink">
+                          <span className="font-mono text-xs text-accent">{item.index}</span>
+                          <span>{item.label}</span>
+                        </span>
+                        <span className="inline-flex h-8 w-8 items-center justify-center border border-grid-line bg-surface text-ink-secondary">
+                          <ChevronDown
+                            className={cn(
+                              'h-4 w-4 transition-transform duration-200',
+                              mobileServicesExpanded && 'rotate-180 text-contact-royal'
+                            )}
+                            aria-hidden="true"
+                          />
+                        </span>
+                      </button>
+
+                      {mobileServicesExpanded && (
+                        <div className="mb-3 ml-5 space-y-2 border-l border-grid-line pl-3 pt-1">
+                          {MOBILE_SERVICE_GROUPS.map((group) => {
+                            const catOpen = mobileActiveCat === group.id;
+                            return (
+                              <div key={group.id} className="border-b border-grid-line/60 pb-2 last:border-b-0">
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setMobileActiveCat((prev) =>
+                                      prev === group.id ? null : group.id
+                                    )
+                                  }
+                                  aria-expanded={catOpen}
+                                  className="flex w-full items-center justify-between py-1.5 text-left font-manrope text-xs font-bold uppercase tracking-wider text-contact-royal"
+                                >
+                                  <span>{group.label}</span>
+                                  <ChevronDown
+                                    className={cn(
+                                      'h-3.5 w-3.5 transition-transform',
+                                      catOpen && 'rotate-180'
+                                    )}
+                                    aria-hidden="true"
+                                  />
+                                </button>
+                                {catOpen && (
+                                  <ul className="mt-1 space-y-1 pl-1" role="list">
+                                    {group.items.map((svc) => (
+                                      <li key={svc.id}>
+                                        <Link
+                                          to={`/services/${svc.id}`}
+                                          onClick={() => setMobileOpen(false)}
+                                          className={cn(
+                                            'flex items-center justify-between py-1 text-sm transition-colors',
+                                            location.pathname === `/services/${svc.id}`
+                                              ? 'font-semibold text-contact-royal'
+                                              : 'text-ink-secondary hover:text-ink'
+                                          )}
+                                        >
+                                          <span>{svc.name}</span>
+                                          <ArrowUpRight className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
+                                        </Link>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                )}
+                              </div>
+                            );
+                          })}
+                          <Link
+                            to="/services"
+                            onClick={() => setMobileOpen(false)}
+                            className="inline-flex items-center gap-1.5 pt-1 text-xs font-semibold uppercase tracking-wider text-contact-royal"
+                          >
+                            <span>Explore All 18 Services</span>
+                            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          </Link>
+                        </div>
+                      )}
+                    </div>
+                  );
+                }
+
+                return (
+                  <a
+                    key={item.id}
+                    href={item.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleNavClick(item);
+                    }}
+                    className="flex items-center justify-between py-3.5 text-base font-medium text-ink"
+                  >
+                    <span className="flex items-center gap-3">
+                      <span className="font-mono text-xs text-accent">{item.index}</span>
+                      <span>{item.label}</span>
+                    </span>
+                    <ArrowUpRight className="h-4 w-4 text-ink-secondary" aria-hidden="true" />
+                  </a>
+                );
+              })}
               <div className="pt-4">
                 <button
                   type="button"
@@ -177,6 +383,14 @@ export function Navbar({ onOpenBrief }) {
           </motion.nav>
         )}
       </AnimatePresence>
+
+      {/* Desktop Services Architectural Mega Menu */}
+      <ServicesMegaMenu
+        isOpen={megaMenuOpen}
+        onClose={() => setMegaMenuOpen(false)}
+        onMouseEnter={openMegaMenu}
+        onMouseLeave={scheduleCloseMegaMenu}
+      />
     </header>
   );
 }

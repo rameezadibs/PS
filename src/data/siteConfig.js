@@ -1,14 +1,16 @@
+import { VERIFIED_CONTACT } from './contactInfo';
+
 export const SITE_CONFIG = {
-  brandName: 'PS Technical Services',
-  shortMark: 'PS',
+  brandName: VERIFIED_CONTACT.brandName,
+  shortMark: VERIFIED_CONTACT.shortMark,
   tagline: 'Complete Building Systems, Maintenance & Interior Fit-Out',
-  domain: 'https://pstechnicalservices.com',
-  email: 'hello@pstechnicalservices.com',
-  phone: '+971 52 755 9194',
-  whatsappUrl: 'https://wa.me/971527559194',
+  domain: VERIFIED_CONTACT.domain,
+  email: VERIFIED_CONTACT.email,
+  phone: VERIFIED_CONTACT.phoneDisplay,
+  whatsappUrl: VERIFIED_CONTACT.whatsappBaseUrl,
   location: {
     city: 'Dubai',
-    country: 'United Arab Emirates',
+    country: VERIFIED_CONTACT.areaServed,
     addressLine: 'Al Quoz Industrial Area 3, Building 14, Suite 202',
     coordinates: 'Dubai, UAE',
   },

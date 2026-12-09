@@ -7,7 +7,6 @@ import { HeroSection } from '../components/home/HeroSection';
 import { PhilosophySection } from '../components/home/PhilosophySection';
 import { DisciplinesSection } from '../components/home/DisciplinesSection';
 import { ProcessSection } from '../components/home/ProcessSection';
-import { StandardsStripSection } from '../components/home/StandardsStripSection';
 import { TestimonialsSection } from '../components/home/TestimonialsSection';
 import { HomeCtaSection } from '../components/home/HomeCtaSection';
 
@@ -48,7 +47,6 @@ export function HomePage() {
       <PhilosophySection />
       <DisciplinesSection />
       <ProcessSection />
-      <StandardsStripSection />
       <TestimonialsSection />
       <HomeCtaSection />
     </MainLayout>

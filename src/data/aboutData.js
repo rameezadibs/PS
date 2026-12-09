@@ -1,9 +1,9 @@
 export const ABOUT_HERO_DATA = {
-  floatingLabel: 'ABOUT PS TECHNICAL SERVICES',
-  headlineLine1: 'Behind every space.',
-  headlineLine2: 'There is a purpose.',
+  floatingLabel: 'ABOUT PS TECHNICAL SERVICES · DUBAI & UAE',
+  headlineLine1: 'Renovation & Technical',
+  headlineLine2: 'Specialists in Dubai.',
   description:
-    'We are a renovation and maintenance company driven by the belief that every space can become something better — more functional, more beautiful and more meaningful.',
+    'PS Technical Services delivers residential and commercial renovation, interior finishing, MEP maintenance, and waterproofing across the UAE — engineered for lasting functionality, comfort, and value.',
   panels: [
     {
       id: 'vision',
@@ -221,8 +221,8 @@ export const ABOUT_CLOSING_CTA = {
   headingLine3: 'Our craftsmanship.',
   description:
     'Tell us what you have in mind. Together, we can explore the possibilities for your next renovation or property improvement.',
-  primaryCta: { label: 'Discuss Your Project', to: '/#cta' },
-  secondaryCta: { label: 'Explore Our Services', to: '/#disciplines' },
+  primaryCta: { label: 'Discuss Your Project', to: '/contact' },
+  secondaryCta: { label: 'Explore Our Services', to: '/services' },
   doorwayImage: {
     imageBase: '/images/about-doorway',
     alt: 'Dramatic minimalist architectural doorway framing natural light and new possibilities',

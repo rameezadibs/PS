@@ -1,12 +1,12 @@
-import { SITE_CONFIG } from '../data/siteConfig';
+import { buildWhatsAppUrl, VERIFIED_CONTACT } from '../data/contactInfo';
 
 export function FloatingWhatsAppButton() {
   return (
     <a
-      href={SITE_CONFIG.whatsappUrl}
+      href={buildWhatsAppUrl()}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat with PS Technical Services on WhatsApp"
+      aria-label={`Chat with ${VERIFIED_CONTACT.brandName} on WhatsApp`}
       className="group fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 rounded-full bg-[#25D366] px-4 py-3 text-white shadow-architectural transition-transform duration-200 hover:scale-105 focus-visible:outline-none sm:bottom-6 sm:right-6"
     >
       <svg

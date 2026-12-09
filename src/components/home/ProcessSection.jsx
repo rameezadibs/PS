@@ -40,7 +40,7 @@ export function ProcessSection() {
             {!prefersReduced && (
               <motion.div
                 style={{ scaleY: lineScaleY, transformOrigin: 'top center' }}
-                className="h-full w-full bg-accent"
+                className="h-full w-full bg-contact-lilac"
               />
             )}
           </div>
@@ -57,13 +57,13 @@ export function ProcessSection() {
               >
                 {/* Node anchor on vertical timeline */}
                 <span
-                  className="absolute -left-[46px] top-9 hidden h-3 w-3 border-2 border-accent bg-obsidian lg:block"
+                  className="absolute -left-[46px] top-9 hidden h-3 w-3 border-2 border-contact-lilac bg-obsidian lg:block"
                   aria-hidden="true"
                 />
 
                 <div className="lg:col-span-4">
                   <div className="flex items-center gap-3">
-                    <span className="font-mono text-2xl font-bold text-accent">
+                    <span className="font-mono text-2xl font-bold text-contact-lilac">
                       {stage.step}
                     </span>
                     <span className="border border-grid-line-dark px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-telemetry text-brass">
@@ -86,7 +86,7 @@ export function ProcessSection() {
 
                 <div className="border-t border-grid-line-dark pt-4 lg:col-span-3 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
                   <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-telemetry text-brass">
-                    <FileCheck2 className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                    <FileCheck2 className="h-3.5 w-3.5 text-contact-lilac" aria-hidden="true" />
                     <span>What You Receive</span>
                   </div>
                   <p className="mt-2 text-xs font-medium leading-relaxed text-canvas">

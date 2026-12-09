@@ -1,14 +1,25 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { SERVICE_DETAILS } from '../src/data/serviceDetails.js';
 
 const DIST_DIR = path.resolve(process.cwd(), 'dist');
 const SERVER_DIR = path.join(DIST_DIR, 'server');
 const TEMPLATE_PATH = path.join(DIST_DIR, 'index.html');
 
+const SERVICE_SLUGS = Object.keys(SERVICE_DETAILS);
+
 const ROUTES_TO_PRERENDER = [
   { url: '/', outputPath: path.join(DIST_DIR, 'index.html') },
   { url: '/about', outputPath: path.join(DIST_DIR, 'about', 'index.html') },
+  { url: '/services', outputPath: path.join(DIST_DIR, 'services', 'index.html') },
+  { url: '/blogs', outputPath: path.join(DIST_DIR, 'blogs', 'index.html') },
+  { url: '/contact', outputPath: path.join(DIST_DIR, 'contact', 'index.html') },
+  ...SERVICE_SLUGS.map((slug) => ({
+    url: `/services/${slug}`,
+    outputPath: path.join(DIST_DIR, 'services', slug, 'index.html'),
+  })),
+  { url: '/404', outputPath: path.join(DIST_DIR, '404.html') },
 ];
 
 async function prerender() {

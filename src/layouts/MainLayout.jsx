@@ -8,14 +8,14 @@ export function MainLayout({ children }) {
   const navigate = useNavigate();
 
   const scrollToBrief = () => {
-    if (location.pathname === '/') {
-      const ctaEl = document.getElementById('cta') || document.getElementById('site-footer');
-      if (ctaEl) {
-        ctaEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (location.pathname === '/contact') {
+      const enquiryEl = document.getElementById('project-enquiry');
+      if (enquiryEl) {
+        enquiryEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
         return;
       }
     }
-    navigate('/#cta');
+    navigate('/contact');
   };
 
   return (

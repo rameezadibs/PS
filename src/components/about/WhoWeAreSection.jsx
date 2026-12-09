@@ -133,9 +133,6 @@ export function WhoWeAreSection() {
                 sizes="(min-width: 1024px) 38vw, 95vw"
                 className="h-full w-full"
               />
-              <figcaption className="absolute bottom-3 left-3 bg-obsidian/80 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-canvas">
-                {WHO_WE_ARE_DATA.tallImage.caption}
-              </figcaption>
             </motion.figure>
 
             {/* Lower-Right Close-up Material Detail */}
@@ -151,9 +148,6 @@ export function WhoWeAreSection() {
                   className="h-full w-full"
                 />
               </div>
-              <figcaption className="bg-surface px-3.5 py-2.5 font-mono text-[10px] uppercase tracking-wider text-ink-secondary">
-                {WHO_WE_ARE_DATA.detailImage.caption}
-              </figcaption>
             </motion.figure>
           </div>
         </div>

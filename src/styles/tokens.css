@@ -1,8 +1,8 @@
 :root {
   /* Core Brand & Surface Tokens */
-  --color-canvas: #f4f1ea;
+  --color-canvas: #f6f2f9;
   --color-surface: #ffffff;
-  --color-surface-muted: #eae5dc;
+  --color-surface-muted: #ece4f2;
 
   /* Ink & Contrast Hierarchy */
   --color-ink: #121518;
@@ -23,9 +23,16 @@
   --color-plum-deep: #1e0c28;
   --color-royal: #633382;
 
+  /* Contact Page Bespoke Consultation Palette */
+  --color-contact-royal: #652879;
+  --color-contact-plum: #29182f;
+  --color-contact-charcoal: #211f22;
+  --color-contact-ivory: #f6f2f9;
+  --color-contact-lilac: #c4acce;
+
   /* Technical Hairline Grids */
   --color-grid-line: rgba(18, 21, 24, 0.08);
-  --color-grid-line-dark: rgba(244, 241, 234, 0.1);
+  --color-grid-line-dark: rgba(246, 242, 249, 0.12);
 
   /* Typography Scale & Rhythm */
   --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
