@@ -156,7 +156,7 @@ export function ProjectEnquirySection() {
     <section
       id="project-enquiry"
       aria-labelledby="project-enquiry-heading"
-      className="border-b border-contact-lilac/15 bg-contact-plum py-16 font-manrope text-contact-ivory lg:py-24"
+      className="border-b border-white/15 bg-[#652879] py-16 font-manrope text-white lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start">

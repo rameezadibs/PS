@@ -11,7 +11,7 @@ export function HomeCtaSection() {
     <section
       id="cta"
       aria-labelledby="cta-heading"
-      className="relative overflow-hidden border-b border-grid-line-dark bg-obsidian py-16 text-canvas lg:py-24"
+      className="relative overflow-hidden border-b border-white/15 bg-[#652879] py-16 text-canvas lg:py-24"
     >
       {/* Subtle Copper Architectural Glow */}
       <div
@@ -25,7 +25,7 @@ export function HomeCtaSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.65, ease: PRECISION_EASE }}
-          className="flex flex-col items-start justify-between gap-8 border border-grid-line-dark bg-obsidian-elevated p-8 sm:p-12 lg:flex-row lg:items-center"
+          className="flex flex-col items-start justify-between gap-8 border border-white/15 bg-contact-plum/60 p-8 sm:p-12 lg:flex-row lg:items-center"
         >
           <div className="max-w-2xl">
             <div className="mb-4 flex items-center gap-3">
@@ -62,7 +62,7 @@ export function HomeCtaSection() {
 
             <a
               href={`tel:${SITE_CONFIG.phone.replace(/\s+/g, '')}`}
-              className="inline-flex items-center gap-2.5 border border-grid-line-dark bg-obsidian px-6 py-4 text-sm font-semibold text-canvas transition-colors hover:border-contact-lilac hover:text-contact-lilac"
+              className="inline-flex items-center gap-2.5 border border-white/25 bg-contact-plum/60 px-6 py-4 text-sm font-semibold text-canvas transition-colors hover:border-contact-lilac hover:text-contact-lilac"
             >
               <Phone className="h-4 w-4 text-contact-lilac" aria-hidden="true" />
               <span>{SITE_CONFIG.phone}</span>

@@ -10,7 +10,7 @@ import {
 
 export function TechnicalLayout({ service }) {
   return (
-    <div className="bg-contact-charcoal">
+    <div className="bg-contact-plum">
       <ServiceDetailHero service={service} variant="technical" />
       <ServiceInteractiveFeature key={service.slug} service={service} dark />
       <ServiceOverviewSection service={service} dark />

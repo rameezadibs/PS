@@ -20,7 +20,7 @@ export function ServiceDetailHero({ service, variant = 'renovation' }) {
       aria-label={`${service.name} Hero`}
       className={cn(
         'relative overflow-hidden border-b pt-6 pb-8 md:pt-8 md:pb-10 lg:pt-10 lg:pb-12',
-        isDark && 'border-white/10 bg-contact-charcoal text-white',
+        isDark && 'border-white/15 bg-contact-plum text-white',
         variant === 'renovation' && 'border-grid-line bg-contact-ivory text-contact-charcoal',
         variant === 'finishing' && 'border-grid-line bg-surface text-contact-charcoal',
         isProtection && 'border-white/10 bg-contact-plum text-white'

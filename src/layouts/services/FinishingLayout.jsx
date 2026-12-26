@@ -14,7 +14,7 @@ export function FinishingLayout({ service }) {
       <ServiceDetailHero service={service} variant="finishing" />
       <ServiceInteractiveFeature key={service.slug} service={service} />
       <ServiceOverviewSection service={service} />
-      <ServiceProcessTimeline service={service} />
+      <ServiceProcessTimeline service={service} dark />
       <ServiceFaqSection service={service} />
       <RelatedServicesSection relatedSlugs={service.relatedSlugs} />
       <ServiceDetailCta service={service} />

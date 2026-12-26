@@ -14,7 +14,7 @@ export function ServiceOverviewSection({ service, dark = false }) {
       aria-labelledby="service-overview-heading"
       className={cn(
         'border-b py-8 md:py-10 lg:py-12',
-        dark ? 'border-white/10 bg-contact-charcoal text-white' : 'border-grid-line bg-surface text-contact-charcoal'
+        dark ? 'border-white/15 bg-contact-plum text-white' : 'border-grid-line bg-surface text-contact-charcoal'
       )}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -138,7 +138,7 @@ export function ServiceProcessTimeline({ service, dark = false }) {
       aria-labelledby="service-process-heading"
       className={cn(
         'border-b py-8 md:py-10 lg:py-12',
-        dark ? 'border-white/10 bg-contact-plum text-white' : 'border-grid-line bg-contact-ivory text-contact-charcoal'
+        dark ? 'border-white/15 bg-[#652879] text-white' : 'border-grid-line bg-contact-ivory text-contact-charcoal'
       )}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -167,7 +167,7 @@ export function ServiceProcessTimeline({ service, dark = false }) {
               className={cn(
                 'flex flex-col justify-between border p-5',
                 dark
-                  ? 'border-white/15 bg-white/5'
+                  ? 'border-white/15 bg-contact-plum/60'
                   : 'border-grid-line bg-surface'
               )}
             >
@@ -186,7 +186,7 @@ export function ServiceProcessTimeline({ service, dark = false }) {
                 <p
                   className={cn(
                     'mt-2.5 font-manrope text-sm leading-relaxed',
-                    dark ? 'text-contact-lilac/85' : 'text-ink-secondary'
+                    dark ? 'text-white/90' : 'text-ink-secondary'
                   )}
                 >
                   {phase.detail}
@@ -352,23 +352,23 @@ export function ServiceDetailCta({ service }) {
   return (
     <section
       aria-label={`${service.name} Consultation CTA`}
-      className="bg-contact-plum py-8 text-white md:py-10 lg:py-14"
+      className="bg-[#652879] py-8 text-white md:py-10 lg:py-14"
     >
       <div className="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
         <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-contact-lilac">
           PS Technical Services · {service.categoryLabel}
         </span>
-        <h2 className="mt-3 font-editorial text-3xl font-semibold leading-tight sm:text-5xl">
+        <h2 className="mt-3 font-editorial text-3xl font-semibold leading-tight text-white sm:text-5xl">
           Planning {service.name} for Your Property?
         </h2>
-        <p className="mx-auto mt-3 max-w-2xl font-manrope text-base leading-relaxed text-contact-lilac/90">
+        <p className="mx-auto mt-3 max-w-2xl font-manrope text-base leading-relaxed text-white/90">
           Share your location, property details and scope goals with our team in the UAE for a tailored consultation and quotation.
         </p>
 
         <div className="mt-6 flex flex-wrap items-center justify-center gap-4 md:mt-7">
           <Link
             to={contactHref}
-            className="group inline-flex items-center gap-2.5 bg-white px-7 py-4 font-manrope text-xs font-bold uppercase tracking-wider text-contact-plum transition-colors hover:bg-contact-lilac"
+            className="group inline-flex items-center gap-2.5 bg-white px-7 py-4 font-manrope text-xs font-bold uppercase tracking-wider text-[#652879] transition-colors hover:bg-contact-lilac hover:text-contact-plum"
           >
             <span>Request a Quotation</span>
             <ArrowUpRight

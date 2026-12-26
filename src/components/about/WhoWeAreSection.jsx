@@ -1,7 +1,6 @@
 import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { WHO_WE_ARE_DATA } from '../../data/aboutData';
-import { Picture } from '../Picture';
 import { PRECISION_EASE } from '../MotionPrimitives';
 
 export function WhoWeAreSection() {
@@ -127,11 +126,12 @@ export function WhoWeAreSection() {
               style={prefersReduced ? undefined : { y: tallY }}
               className="relative aspect-[4/3] w-full overflow-hidden bg-obsidian shadow-architectural lg:-ml-6 lg:w-[92%]"
             >
-              <Picture
-                srcBase={WHO_WE_ARE_DATA.tallImage.imageBase}
+              <img
+                src={WHO_WE_ARE_DATA.tallImage.src}
                 alt={WHO_WE_ARE_DATA.tallImage.alt}
-                sizes="(min-width: 1024px) 38vw, 95vw"
-                className="h-full w-full"
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover"
               />
             </motion.figure>
 
@@ -141,11 +141,12 @@ export function WhoWeAreSection() {
               className="relative -mt-14 ml-auto w-[72%] border-[6px] border-canvas bg-surface shadow-architectural sm:w-[62%] lg:-mr-4"
             >
               <div className="aspect-[4/3] w-full overflow-hidden bg-obsidian">
-                <Picture
-                  srcBase={WHO_WE_ARE_DATA.detailImage.imageBase}
+                <img
+                  src={WHO_WE_ARE_DATA.detailImage.src}
                   alt={WHO_WE_ARE_DATA.detailImage.alt}
-                  sizes="(min-width: 1024px) 26vw, 68vw"
-                  className="h-full w-full"
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover"
                 />
               </div>
             </motion.figure>

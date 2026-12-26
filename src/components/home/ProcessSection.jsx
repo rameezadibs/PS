@@ -19,7 +19,7 @@ export function ProcessSection() {
       id="process"
       ref={containerRef}
       aria-labelledby="process-heading"
-      className="relative border-b border-grid-line-dark bg-obsidian bg-architectural-grid-dark pb-14 pt-10 text-canvas lg:pb-16 lg:pt-12"
+      className="relative border-b border-white/15 bg-[#652879] pb-14 pt-10 text-canvas lg:pb-16 lg:pt-12"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionReveal>
@@ -53,11 +53,11 @@ export function ProcessSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.65, delay: idx * 0.08, ease: PRECISION_EASE }}
-                className="relative grid gap-6 border border-grid-line-dark bg-obsidian-elevated p-6 sm:p-8 lg:grid-cols-12 lg:items-center"
+                className="relative grid gap-6 border border-white/15 bg-contact-plum/60 p-6 sm:p-8 lg:grid-cols-12 lg:items-center"
               >
                 {/* Node anchor on vertical timeline */}
                 <span
-                  className="absolute -left-[46px] top-9 hidden h-3 w-3 border-2 border-contact-lilac bg-obsidian lg:block"
+                  className="absolute -left-[46px] top-9 hidden h-3 w-3 border-2 border-contact-lilac bg-[#652879] lg:block"
                   aria-hidden="true"
                 />
 

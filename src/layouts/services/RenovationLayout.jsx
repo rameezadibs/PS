@@ -14,7 +14,7 @@ export function RenovationLayout({ service }) {
       <ServiceDetailHero service={service} variant="renovation" />
       <ServiceOverviewSection service={service} />
       <ServiceInteractiveFeature key={service.slug} service={service} />
-      <ServiceProcessTimeline service={service} />
+      <ServiceProcessTimeline service={service} dark />
       <ServiceFaqSection service={service} />
       <RelatedServicesSection relatedSlugs={service.relatedSlugs} />
       <ServiceDetailCta service={service} />

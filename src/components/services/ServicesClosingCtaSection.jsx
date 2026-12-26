@@ -10,7 +10,7 @@ export function ServicesClosingCtaSection() {
   return (
     <section
       aria-labelledby="services-closing-heading"
-      className="bg-contact-plum py-8 font-manrope text-contact-ivory md:py-12 lg:py-14"
+      className="bg-[#652879] py-8 font-manrope text-white md:py-12 lg:py-14"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-8 lg:grid-cols-12">
@@ -25,14 +25,14 @@ export function ServicesClosingCtaSection() {
               </span>
             </h2>
 
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-contact-ivory/85 sm:text-lg">
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg">
               {SERVICES_CLOSING_CTA.description}
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
                 to={SERVICES_CLOSING_CTA.primaryCta.to}
-                className="inline-flex items-center gap-2.5 bg-contact-ivory px-7 py-4 text-sm font-semibold text-contact-plum transition-colors hover:bg-white"
+                className="inline-flex items-center gap-2.5 bg-white px-7 py-4 text-sm font-semibold text-[#652879] transition-colors hover:bg-contact-lilac hover:text-contact-plum"
               >
                 <span>{SERVICES_CLOSING_CTA.primaryCta.label}</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

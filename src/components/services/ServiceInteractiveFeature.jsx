@@ -917,7 +917,7 @@ export function ServiceInteractiveFeature({ service, dark = false }) {
       aria-labelledby="service-interactive-heading"
       className={cn(
         'border-b py-8 md:py-10 lg:py-12',
-        dark ? 'border-white/10 bg-contact-charcoal text-white' : 'border-grid-line bg-contact-ivory text-contact-charcoal'
+        dark ? 'border-white/15 bg-contact-plum text-white' : 'border-grid-line bg-contact-ivory text-contact-charcoal'
       )}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

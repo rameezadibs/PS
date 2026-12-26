@@ -42,12 +42,12 @@ export const WHO_WE_ARE_DATA = {
     "From complete villa renovations and modern kitchen transformations to office improvements and ongoing property maintenance, our approach is built around understanding our clients' needs and delivering work with care, precision and attention to detail.",
   ],
   tallImage: {
-    imageBase: '/images/about-materials',
+    src: '/about/who1.png',
     alt: 'Contemporary residential interior featuring stone, glass and natural daylight',
     caption: 'Spatial proportion & daylight balance',
   },
   detailImage: {
-    imageBase: '/images/project-hospitality',
+    src: '/about/who2.png',
     alt: 'Natural oak timber slatwork and honed stone floor material finishes',
     caption: 'Natural timber & stone finishes',
   },
@@ -79,7 +79,7 @@ export const MANIFESTO_DATA = {
       title: 'Every Space Has Potential',
       description:
         'We see renovation as an opportunity to improve the way people experience their environments.',
-      imageBase: '/images/about-plans',
+      src: '/about/1.png',
       alt: 'Architectural layout plans and spatial design preparation',
     },
     {
@@ -87,7 +87,7 @@ export const MANIFESTO_DATA = {
       title: 'Details Define Quality',
       description:
         'From material selection to the finishing touches, we believe thoughtful execution makes a meaningful difference.',
-      imageBase: '/images/about-craftsmanship',
+      src: '/about/2.png',
       alt: 'Detailed woodworking and structural framing craftsmanship',
     },
     {
@@ -95,7 +95,7 @@ export const MANIFESTO_DATA = {
       title: 'Function Meets Beauty',
       description:
         'Great spaces should look exceptional while supporting the practical needs of everyday life.',
-      imageBase: '/images/project-hospitality',
+      src: '/about/3.png',
       alt: 'Contemporary interior blending timber warmth, clean acoustics and lighting',
     },
     {
@@ -103,7 +103,7 @@ export const MANIFESTO_DATA = {
       title: 'Trust Is Built Through Work',
       description:
         'We believe professional communication, responsible execution and consistent attention to quality are essential to every project.',
-      imageBase: '/images/project-commercial',
+      src: '/about/4.png',
       alt: 'Completed architectural interior finished with stone and clean detailing',
     },
   ],
@@ -211,7 +211,7 @@ export const UAE_COMMITMENT_DATA = {
     'Offices & Commercial Spaces',
     'Property Maintenance',
   ],
-  imageBase: '/images/hero-architecture',
+  src: '/about/CTA.png',
   alt: 'Contemporary architectural interior bathed in natural UAE daylight',
 };
 

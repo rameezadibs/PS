@@ -23,7 +23,7 @@ export function TechnicalCategorySection() {
     <section
       id="technical-maintenance"
       aria-labelledby="technical-category-heading"
-      className="scroll-mt-32 border-b border-contact-lilac/15 bg-contact-plum py-10 font-manrope text-contact-ivory md:py-12 lg:py-14"
+      className="scroll-mt-32 border-b border-white/15 bg-[#652879] py-10 font-manrope text-white md:py-12 lg:py-14"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Category Header */}
@@ -97,7 +97,7 @@ export function TechnicalCategorySection() {
                     />
                   </div>
 
-                  <p className="mt-3 text-sm leading-relaxed text-contact-ivory/85 sm:text-base">
+                  <p className="mt-3 text-sm leading-relaxed text-white/90 sm:text-base">
                     {service.description}
                   </p>
 
@@ -108,7 +108,7 @@ export function TechnicalCategorySection() {
                   <div className="mt-5 flex flex-wrap items-center gap-4">
                     <Link
                       to={`/services/${service.id}`}
-                      className="inline-flex items-center gap-2 bg-contact-ivory px-5 py-3 text-xs font-semibold uppercase tracking-wider text-contact-plum transition-colors hover:bg-white"
+                      className="inline-flex items-center gap-2 bg-white px-5 py-3 text-xs font-semibold uppercase tracking-wider text-[#652879] transition-colors hover:bg-contact-lilac hover:text-contact-plum"
                     >
                       <span>Explore Service</span>
                       <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

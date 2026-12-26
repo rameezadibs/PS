@@ -66,7 +66,10 @@ export function SectionHeader({
   return (
     <div className={cn('max-w-3xl', className)}>
       <div className="mb-4 flex items-center gap-3">
-        <span className="inline-block h-2 w-2 bg-accent" aria-hidden="true" />
+        <span
+          className={cn('inline-block h-2 w-2', dark ? 'bg-contact-lilac' : 'bg-accent')}
+          aria-hidden="true"
+        />
         <span
           className={cn(
             'font-mono text-xs uppercase tracking-telemetry',
